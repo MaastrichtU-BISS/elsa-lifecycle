@@ -1,0 +1,21 @@
+name: faivor
+
+services:
+  backend:
+    image: ghcr.io/maastrichtu-biss/elsa-lifecycle-server:2-make-seeds-soft-coded-instead-of-hard-coded-in-application 
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./server_db:/app/server_db
+    environment:
+      - DB_PATH=/app/server_db/elsa-lifecycle.sqlite
+      - "CORS_ALLOW_ORIGINS=http://localhost:3000,http://localhost:*"
+
+  frontend:
+    image: ghcr.io/maastrichtu-biss/elsa-lifecycle-client:dockerization
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NUXT_PUBLIC_API_BASE=http://localhost:8080
